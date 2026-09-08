@@ -8,27 +8,27 @@
 ++  mock-ship  `@p`mock-hex
 ::
 ++  mock-tweaked-nym
-  '.obtains.adapts.gazelles.unite.dessert.descend.behold.foreseen.remarks.devolve.regains.comprise'
+  '.obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.comprise'
 ++  mock-untweaked-nym
-  '..obtains.adapts.gazelles.unite.dessert.descend.behold.foreseen.remarks.devolve.regains.comprise'
+  '..obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.comprise'
 ::
 ++  mock-four-word-nym-tweaked
-  '.obtains.adapts..regains.comprise'
+  '.obstruct.adapts..refute.comprise'
 ++  mock-two-word-nym-tweaked
-  '.obtains...comprise'
+  '.obstruct...comprise'
 ++  mock-incomplete-nym-tweaked
-  '.obtains.adapts.gazelles.unite.dessert.descend.behold.foreseen.remarks.devolve.regains.compr'
+  '.obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.compr'
 ++  mock-partial-nym-tweaked
-  '.obtains.adapts.gazelles.unite.dessert.descend.behold.foreseen.remarks.devolve.regains.comprise'
+  '.obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.comprise'
 ::
 ++  mock-four-word-nym-untweaked
-  '..obtains.adapts..regains.comprise'
+  '..obstruct.adapts..refute.comprise'
 ++  mock-two-word-nym-untweaked
-  '..obtains...comprise'
+  '..obstruct...comprise'
 ++  mock-incomplete-nym-untweaked
-  '..obtains.adapts.gazelles.unite.dessert.descend.behold.foreseen.remarks.devolve.regains.compr'
+  '..obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.compr'
 ++  mock-partial-nym-untweaked
-  '..obtains.adapts.gazelles.unite.dessert.descend.behold.foreseen.remarks.devolve.regains.comprise'
+  '..obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.comprise'
 --
 ::
 |%
