@@ -106,6 +106,14 @@
       ~|(%key-not-found !!)
     `@pH`fig:ex:(com:nu:cric:crypto pass.u.key)
   ::
+  ::  generate a random unverified nym from given eny
+  ++  generate
+    |=  eny=@uvJ
+    ^-  nym
+    ~|  %cant-generate-a-verified-nym
+    ?<  tweaked
+    (decode (~(rad og eny) (bex width)))
+  ::
   ++  abridge
     |=  =nym
     ^-  ^nym

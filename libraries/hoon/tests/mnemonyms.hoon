@@ -64,6 +64,21 @@
   %-  expect-fail
   |.((~(cometize me [.n 128 english]) [*bowl:gall mock-ship]))
 ::
+++  test-generate-fails-tweaked
+  %-  expect-fail
+  |.((~(generate me [.y 128 english]) 0v123))
+::
+++  test-generate-untweaked
+  =/  nymer  ~(. me [.n 128 english])
+  =/  a=nym  (generate:nymer 0v123)
+  =/  b=nym  (generate:nymer 0v456)
+  ;:  weld
+    (expect-eq !>(.y) !>((validate:nymer a)))
+    (expect-eq !>(.y) !>((validate:nymer b)))
+    (expect-eq !>(a) !>((decode:nymer (encode:nymer a))))
+    (expect !>(!=(a b)))
+  ==
+::
 ++  test-ship-untweaked
   %+  expect-eq
     !>  mock-ship
