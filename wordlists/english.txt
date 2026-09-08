@@ -594,6 +594,7 @@ crochet
 croquet
 crusade
 crusades
+cuirass
 cuisine
 curate
 curates
@@ -894,6 +895,7 @@ eject
 ejects
 elapse
 elect
+elide
 elite
 elites
 elope
@@ -1317,6 +1319,7 @@ mistrust
 misuse
 monsoon
 monsoons
+moquette
 morale
 morass
 morel
@@ -1761,8 +1764,6 @@ resound
 resounds
 respect
 respects
-respite
-respites
 respond
 responds
 restate
@@ -1828,7 +1829,6 @@ rewind
 reword
 rework
 rewound
-ribald
 riposte
 robust
 romance
