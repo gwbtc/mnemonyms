@@ -68,23 +68,24 @@
 ++  me
   |_  [tweaked=? =width wordlist=(list word)]
   ::
+  ::  urbit ship core
   ++  ship
-    |=  =nym
-    ^-  ^ship
-    `@p`(encode nym)
+    |%
+    ++  en
+      |=  =nym
+      ^-  ^ship
+      `@p`(en:hex nym)
+    ::
+    ++  de
+      |=  =^ship
+      ^-  nym
+      ?.  =(%pawn (clan:title ship))
+        ~|  %fallen-clan
+        !!
+      (de:hex `@ux`ship)
+    --
   ::
-  ++  name
-    |=  =^ship
-    ^-  nym
-    ?.  =(%pawn (clan:title ship))
-      ~|  %fallen-clan
-      !!
-    (decode `@ux`ship)
-  ::
-  ::  turn a galaxy, star, planet, or moon into a comet:
-  ::  the 128-bit fingerprint of its networking pubkey
-  ::  at its current key rotation
-  ++  cometize
+  ++  come
     |=  [=bowl:gall who=@pG]
     ^-  @pH
     ::  non-comet ships are unverifable,
@@ -107,14 +108,15 @@
     `@pH`fig:ex:(com:nu:cric:crypto pass.u.key)
   ::
   ::  generate a random unverified nym from given eny
-  ++  generate
+  ++  gene
     |=  eny=@uvJ
     ^-  nym
     ~|  %cant-generate-a-verified-nym
     ?<  tweaked
-    (decode (~(rad og eny) (bex width)))
+    (de:hex (~(rad og eny) (bex width)))
   ::
-  ++  abridge
+  ::  abridge a nym e.g. ..abet...escape
+  ++  brig
     |=  =nym
     ^-  ^nym
     =/  nym-tape=tape  (trip nym)
@@ -147,7 +149,8 @@
         last
     ==
   ::
-  ++  foreshorten
+  ::  foreshorten a nym e.g. ..abet.baboon..denounce.escape
+  ++  fore
     |=  =nym
     ^-  ^nym
     =/  nym-tape=tape  (trip nym)
@@ -170,88 +173,92 @@
         t.nym-tape
     ?:  (lte (lent word-tapes) 4)
       nym
-    =/  first=tape        (snag 0 word-tapes)
-    =/  second=tape       (snag 1 word-tapes)
-    =/  penultimate=tape  (snag (sub (lent word-tapes) 2) word-tapes)
-    =/  last=tape         (snag (dec (lent word-tapes)) word-tapes)
     %-  crip
     %-  zing
     :~  ?:(tweaked "." "..")
-        first
+        (snag 0 word-tapes)
         "."
-        second
+        (snag 1 word-tapes)
         ".."
-        penultimate
+        (snag (sub (lent word-tapes) 2) word-tapes)
         "."
-        last
+        (snag (dec (lent word-tapes)) word-tapes)
     ==
   ::
-  ++  decode
-    |=  =hex
-    ^-  nym
-    =/  combined=@ux  (concat-eny-cs hex width)
-    =/  total=@ud     (count-total-words (count-total-bits width))
-    ::  get words
-    =/  words=(list tape)
-      %-  turn
-      :_  ::  get index from wordlist
-          |=  idx=@ud
-          %-  trip
-          %+  snag
-            idx
-          wordlist
-      ^-  (list @ud)
-      ::  drop leading zero indices
-      =/  indices=(list @ud)
-        ::  extract 11-bit indices
-        %-  flop
-        %+  roll
-          (gulf 0 (dec total))
-        |=  [k=@ud acc=(list @ud)]
-        [(get-idx total combined k) acc]
-      |-
-      ?~  indices
-        indices
-      ?:  =(0 i.indices)
-        $(indices t.indices)
-      indices
+  ::  hexidecimal core
+  ++  hex
+    |%
     ::
-    ::  format string
-    %-  crip
-    %+  welp
-      ?:(tweaked "." "..")
-    ?~  words
-      ""
-    %-  zing
-    :-  i.words
-    (turn t.words |=(w=tape (weld "." w)))
+    ::  hex to nym
+    ++  de
+      |=  =^hex
+      ^-  nym
+      =/  combined=@ux  (concat-eny-cs hex width)
+      =/  total=@ud     (count-total-words (count-total-bits width))
+      ::  get words
+      =/  words=(list tape)
+        %-  turn
+        :_  ::  get index from wordlist
+            |=  idx=@ud
+            %-  trip
+            %+  snag
+              idx
+            wordlist
+        ^-  (list @ud)
+        ::  drop leading zero indices
+        =/  indices=(list @ud)
+          ::  extract 11-bit indices
+          %-  flop
+          %+  roll
+            (gulf 0 (dec total))
+          |=  [k=@ud acc=(list @ud)]
+          [(get-idx total combined k) acc]
+        |-
+        ?~  indices
+          indices
+        ?:  =(0 i.indices)
+          $(indices t.indices)
+        indices
+      ::
+      ::  format string
+      %-  crip
+      %+  welp
+        ?:(tweaked "." "..")
+      ?~  words
+        ""
+      %-  zing
+      :-  i.words
+      (turn t.words |=(w=tape (weld "." w)))
+    ::
+    ::  nym to hex
+    ++  en
+      |=  =nym
+      ^-  ^hex
+      =/  nym-tape=tape  (trip nym)
+      ::  prove at least two chars exist so type system allows t.t access
+      ?.  ?=(^ nym-tape)  !!
+      ?.  ?=(^ t.nym-tape)  !!
+      =/  word-tapes=(list tape)
+        %-  split-by-dots
+        ?:  ?&(=('.' i.nym-tape) =('.' i.t.nym-tape))
+          t.t.nym-tape
+        ?.  =('.' i.nym-tape)  !!
+        t.nym-tape
+      ::  rebuild combined atom from indices, MSB first
+      =/  combined=@ux
+        %+  roll
+          %+  weld
+            (reap (sub (count-total-words (count-total-bits width)) (lent word-tapes)) 0)
+          (turn word-tapes |=(wt=tape (need (find ~[(crip wt)] wordlist))))
+        |=  [idx=@ud acc=@ux]
+        (add (lsh [0 11] acc) idx)
+      ?>  .=  (dis combined (dec (lsh [0 (count-cs-lent width)] 1)))
+          (derive-checksum `@ux`(rsh [0 (count-cs-lent width)] combined) width)
+      (rsh [0 (count-cs-lent width)] combined)
+    --
   ::
-  ++  encode
-    |=  =nym
-    ^-  hex
-    =/  nym-tape=tape  (trip nym)
-    ::  prove at least two chars exist so type system allows t.t access
-    ?.  ?=(^ nym-tape)  !!
-    ?.  ?=(^ t.nym-tape)  !!
-    =/  word-tapes=(list tape)
-      %-  split-by-dots
-      ?:  ?&(=('.' i.nym-tape) =('.' i.t.nym-tape))
-        t.t.nym-tape
-      ?.  =('.' i.nym-tape)  !!
-      t.nym-tape
-    ::  rebuild combined atom from indices, MSB first
-    =/  combined=@ux
-      %+  roll
-        %+  weld
-          (reap (sub (count-total-words (count-total-bits width)) (lent word-tapes)) 0)
-        (turn word-tapes |=(wt=tape (need (find ~[(crip wt)] wordlist))))
-      |=  [idx=@ud acc=@ux]
-      (add (lsh [0 11] acc) idx)
-    ?>  .=  (dis combined (dec (lsh [0 (count-cs-lent width)] 1)))
-        (derive-checksum `@ux`(rsh [0 (count-cs-lent width)] combined) width)
-    (rsh [0 (count-cs-lent width)] combined)
-  ::
-  ++  complete
+  ::  finish nym, fail if there's >1 candidate
+  ++  fini
     |=  [query=nym nyms=(list nym)]
     ^-  (unit nym)
     =/  nym-tape=tape  (trip query)
@@ -296,7 +303,8 @@
     ?:  match  `cand
     $(nyms t.nyms)
   ::
-  ++  validate
+  ::  validate that a nym is well-formed
+  ++  vali
     |=  =nym
     ^-  ?
     =/  nym-tape=tape  (trip nym)
@@ -331,6 +339,7 @@
         (derive-checksum (rsh [0 (count-cs-lent width)] combined) width)
     .y
   ::
+  ::  grow a nym by one word if there's only one candidate
   ++  grow
     |=  =nym
     ^-  (unit ^nym)

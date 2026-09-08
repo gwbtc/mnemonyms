@@ -34,120 +34,120 @@
 |%
 ++  test-bad-config-tweak-untweaked
   %-  expect-fail
-  |.((~(validate me [.n 128 english]) mock-tweaked-nym))
+  |.((~(vali me [.n 128 english]) mock-tweaked-nym))
 ::
 ++  test-bad-config-tweak-tweaked
   %-  expect-fail
-  |.((~(validate me [.y 128 english]) mock-untweaked-nym))
+  |.((~(vali me [.y 128 english]) mock-untweaked-nym))
 ::
 ++  test-bad-config-width-untweaked
   %-  expect-fail
-  |.((~(validate me [.n 256 english]) mock-untweaked-nym))
+  |.((~(vali me [.n 256 english]) mock-untweaked-nym))
 ::
 ++  test-bad-config-width-tweaked
   %-  expect-fail
-  |.((~(validate me [.y 256 english]) mock-tweaked-nym))
+  |.((~(vali me [.y 256 english]) mock-tweaked-nym))
 ::
 ++  test-cometize-fails-tweaked
   %-  expect-fail
-  |.((~(cometize me [.y 128 english]) [*bowl:gall ~zod]))
+  |.((~(come me [.y 128 english]) [*bowl:gall ~zod]))
 ::
 ++  test-cometize-fails-narrow-width
   %-  expect-fail
-  |.((~(cometize me [.n 64 english]) [*bowl:gall ~zod]))
+  |.((~(come me [.n 64 english]) [*bowl:gall ~zod]))
 ::
 ++  test-cometize-fails-wide-width
   %-  expect-fail
-  |.((~(cometize me [.n 256 english]) [*bowl:gall ~zod]))
+  |.((~(come me [.n 256 english]) [*bowl:gall ~zod]))
 ::
 ++  test-cometize-fails-comet-input
   %-  expect-fail
-  |.((~(cometize me [.n 128 english]) [*bowl:gall mock-ship]))
+  |.((~(come me [.n 128 english]) [*bowl:gall mock-ship]))
 ::
 ++  test-generate-fails-tweaked
   %-  expect-fail
-  |.((~(generate me [.y 128 english]) 0v123))
+  |.((~(gene me [.y 128 english]) 0v123))
 ::
 ++  test-generate-untweaked
   =/  nymer  ~(. me [.n 128 english])
-  =/  a=nym  (generate:nymer 0v123)
-  =/  b=nym  (generate:nymer 0v456)
+  =/  a=nym  (gene:nymer 0v123)
+  =/  b=nym  (gene:nymer 0v456)
   ;:  weld
-    (expect-eq !>(.y) !>((validate:nymer a)))
-    (expect-eq !>(.y) !>((validate:nymer b)))
-    (expect-eq !>(a) !>((decode:nymer (encode:nymer a))))
+    (expect-eq !>(.y) !>((vali:nymer a)))
+    (expect-eq !>(.y) !>((vali:nymer b)))
+    (expect-eq !>(a) !>((de:hex:nymer (en:hex:nymer a))))
     (expect !>(!=(a b)))
   ==
 ::
 ++  test-ship-untweaked
   %+  expect-eq
     !>  mock-ship
-    !>  (~(ship me [.n 128 english]) mock-untweaked-nym)
+    !>  (en:ship:~(. me [.n 128 english]) mock-untweaked-nym)
 ::
 ++  test-ship-tweaked
   %+  expect-eq
     !>  mock-ship
-    !>  (~(ship me [.y 128 english]) mock-tweaked-nym)
+    !>  (en:ship:~(. me [.y 128 english]) mock-tweaked-nym)
 ::
 ++  test-name-untweaked
   %+  expect-eq
     !>  mock-untweaked-nym
-    !>  (~(name me [.n 128 english]) mock-ship)
+    !>  (de:ship:~(. me [.n 128 english]) mock-ship)
 ::
 ++  test-name-tweaked
   %+  expect-eq
     !>  mock-tweaked-nym
-    !>  (~(name me [.y 128 english]) mock-ship)
+    !>  (de:ship:~(. me [.y 128 english]) mock-ship)
 ::
 ++  test-four-word-untweaked
   %+  expect-eq
     !>  mock-four-word-nym-untweaked
-    !>  (~(foreshorten me [.n 128 english]) mock-untweaked-nym)
+    !>  (~(fore me [.n 128 english]) mock-untweaked-nym)
 ::
 ++  test-four-word-tweaked
   %+  expect-eq
     !>  mock-four-word-nym-tweaked
-    !>  (~(foreshorten me [.y 128 english]) mock-tweaked-nym)
+    !>  (~(fore me [.y 128 english]) mock-tweaked-nym)
 ::
 ++  test-two-word-untweaked
   %+  expect-eq
     !>  mock-two-word-nym-untweaked
-    !>  (~(abridge me [.n 128 english]) mock-untweaked-nym)
+    !>  (~(brig me [.n 128 english]) mock-untweaked-nym)
 ::
 ++  test-two-word-tweaked
   %+  expect-eq
     !>  mock-two-word-nym-tweaked
-    !>  (~(abridge me [.y 128 english]) mock-tweaked-nym)
+    !>  (~(brig me [.y 128 english]) mock-tweaked-nym)
 ::
 ++  test-decode-untweaked
   %+  expect-eq
     !>  mock-untweaked-nym
-    !>  (~(decode me [.n 128 english]) mock-hex)
+    !>  (de:hex:~(. me [.n 128 english]) mock-hex)
 ::
 ++  test-decode-tweaked
   %+  expect-eq
     !>  mock-tweaked-nym
-    !>  (~(decode me [.y 128 english]) mock-hex)
+    !>  (de:hex:~(. me [.y 128 english]) mock-hex)
 ::
 ++  test-encode-untweaked
   %+  expect-eq
     !>  mock-hex
-    !>  (~(encode me [.n 128 english]) mock-untweaked-nym)
+    !>  (en:hex:~(. me [.n 128 english]) mock-untweaked-nym)
 ::
 ++  test-encode-tweaked
   %+  expect-eq
     !>  mock-hex
-    !>  (~(encode me [.y 128 english]) mock-tweaked-nym)
+    !>  (en:hex:~(. me [.y 128 english]) mock-tweaked-nym)
 ::
 ++  test-complete-nym-untweaked
   %+  expect-eq
     !>  `mock-untweaked-nym
-    !>  (~(complete me [.n 128 english]) mock-incomplete-nym-untweaked [mock-untweaked-nym]~)
+    !>  (~(fini me [.n 128 english]) mock-incomplete-nym-untweaked [mock-untweaked-nym]~)
 ::
 ++  test-complete-nym-tweaked
   %+  expect-eq
     !>  `mock-tweaked-nym
-    !>  (~(complete me [.y 128 english]) mock-incomplete-nym-tweaked [mock-tweaked-nym]~)
+    !>  (~(fini me [.y 128 english]) mock-incomplete-nym-tweaked [mock-tweaked-nym]~)
 ::
 ++  test-grow-nym-untweaked
   %+  expect-eq
@@ -162,12 +162,12 @@
 ++  test-validate-nym-untweaked
   %+  expect-eq
     !>  .y
-    !>  (~(validate me [.n 128 english]) mock-untweaked-nym)
+    !>  (~(vali me [.n 128 english]) mock-untweaked-nym)
 ::
 ++  test-validate-nym-tweaked
   %+  expect-eq
     !>  .y
-    !>  (~(validate me [.y 128 english]) mock-tweaked-nym)
+    !>  (~(vali me [.y 128 english]) mock-tweaked-nym)
 ::
 ++  test-vectors-round-trip-untweaked
   ^-  tang
@@ -195,8 +195,8 @@
     =/  d=@ux  ?.((gth i.tep '9') (sub i.tep '0') (sub i.tep 87))
     $(tep t.tep, acc (add (lsh [2 1] acc) d))
   =/  nymer          ~(. me [.n width english])
-  =/  nym-from-hex=nym  (decode:nymer hex-num)
-  =/  hex-from-nym=hex  (encode:nymer nym-cord)
+  =/  nym-from-hex=nym  (de:hex:nymer hex-num)
+  =/  hex-from-nym=hex  (en:hex:nymer nym-cord)
   ;:  weld
     (expect-eq !>(nym-cord) !>(nym-from-hex))
     (expect-eq !>(hex-num) !>(hex-from-nym))
@@ -234,8 +234,8 @@
     =/  d=@ux  ?.((gth i.tep '9') (sub i.tep '0') (sub i.tep 87))
     $(tep t.tep, acc (add (lsh [2 1] acc) d))
   =/  nymer          ~(. me [.y width english])
-  =/  nym-from-hex=nym  (decode:nymer hex-num)
-  =/  hex-from-nym=hex  (encode:nymer tweaked-nym-cord)
+  =/  nym-from-hex=nym  (de:hex:nymer hex-num)
+  =/  hex-from-nym=hex  (en:hex:nymer tweaked-nym-cord)
   ;:  weld
     (expect-eq !>(tweaked-nym-cord) !>(nym-from-hex))
     (expect-eq !>(hex-num) !>(hex-from-nym))
