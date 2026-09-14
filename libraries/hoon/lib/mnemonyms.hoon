@@ -339,6 +339,22 @@
         (derive-checksum (rsh [0 (count-cs-lent width)] combined) width)
     .y
   ::
+  ::  verify a ship is present in the %gw-btc domain
+  ++  veri
+    |=  [=bowl:gall who=^ship]
+    ^-  ?
+    =*  src  %gw-btc
+    =/  node  .^  state-eth-node:jael
+                  %j
+                  /(scot %p our.bowl)/sources/(scot %da now.bowl)
+              ==
+    =/  sid=(unit source-id:jael)
+      (~(get by sources-reverse.node) [%.n src])
+    ?~  sid
+      ~|  (cat 3 %no-src- src)
+      !!
+    (~(has in (~(get ju ship-sources-reverse.node) u.sid)) who)
+  ::
   ::  grow a nym by one word if there's only one candidate
   ++  grow
     |=  =nym
