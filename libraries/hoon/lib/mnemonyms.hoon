@@ -339,21 +339,20 @@
         (derive-checksum (rsh [0 (count-cs-lent width)] combined) width)
     .y
   ::
-  ::  verify a ship is present in the %gw-btc domain
+  ::  verify a ship exists under a given domain
+  ::  XX don't need .dom as an arg once
+  ::     we've settled on the %urb-watcher name
   ++  veri
-    |=  [=bowl:gall who=^ship]
+    |=  [=bowl:gall dom=@tas who=^ship]
     ^-  ?
-    =*  src  %gw-btc
-    =/  node  .^  state-eth-node:jael
-                  %j
-                  /(scot %p our.bowl)/sources/(scot %da now.bowl)
-              ==
-    =/  sid=(unit source-id:jael)
-      (~(get by sources-reverse.node) [%.n src])
-    ?~  sid
-      ~|  (cat 3 %no-src- src)
-      !!
-    (~(has in (~(get ju ship-sources-reverse.node) u.sid)) who)
+    =/  got=(unit @tas)
+      .^  (unit @tas)
+          %j
+          /(scot %p our.bowl)/dome/(scot %da now.bowl)/(scot %p who)
+      ==
+    ?~  got
+      .n
+    =(dom u.got)
   ::
   ::  grow a nym by one word if there's only one candidate
   ++  grow
