@@ -4,31 +4,31 @@
 ::
 =>
 |%
-++  mock-hex   0xaa00.da3a.78a5.e2b7.ca84.5ad3.2c2f.339e
+++  mock-hex   0xaa00.da3a.78a5.e2b7.ca84.5ad3.2c2f.33af
 ++  mock-ship  `@p`mock-hex
 ::
 ++  mock-tweaked-nym
-  '.obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.comprise'
+  '.observe.adjourn.ignore.unique.detests.despairs.beret.gourmet.remix.discards.regard.devoid'
 ++  mock-untweaked-nym
-  '..obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.comprise'
+  '..observe.adjourn.ignore.unique.detests.despairs.beret.gourmet.remix.discards.regard.devoid'
 ::
 ++  mock-four-word-nym-tweaked
-  '.obstruct.adapts..refute.comprise'
+  '.observe.adjourn..regard.devoid'
 ++  mock-two-word-nym-tweaked
-  '.obstruct...comprise'
+  '.observe...devoid'
 ++  mock-incomplete-nym-tweaked
-  '.obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.compr'
+  '.observe.adjourn.ignore.unique.detests.despairs.beret.gourmet.remix.discards.regard.devoi'
 ++  mock-partial-nym-tweaked
-  '.obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.comprise'
+  '.observe.adjourn.ignore.unique.detests.despairs.beret.gourmet.remix.discards.regard.devoid'
 ::
 ++  mock-four-word-nym-untweaked
-  '..obstruct.adapts..refute.comprise'
+  '..observe.adjourn..regard.devoid'
 ++  mock-two-word-nym-untweaked
-  '..obstruct...comprise'
+  '..observe...devoid'
 ++  mock-incomplete-nym-untweaked
-  '..obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.compr'
+  '..observe.adjourn.ignore.unique.detests.despairs.beret.gourmet.remix.discards.regard.devoi'
 ++  mock-partial-nym-untweaked
-  '..obstruct.adapts.galore.unite.despite.descale.behold.forego.remakes.devoid.refute.comprise'
+  '..observe.adjourn.ignore.unique.detests.despairs.beret.gourmet.remix.discards.regard.devoid'
 --
 ::
 |%
